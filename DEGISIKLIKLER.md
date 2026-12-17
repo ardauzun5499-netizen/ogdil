@@ -2,6 +2,10 @@
 
 En yeni sürüm üsttedir. Parantezdeki sayı Android sürüm kodudur.
 
+## 18 Aralık 2026
+
+- **1.56 (61)**: Büyüteç, ana sayfadaki “Biz, Türkiye’ye yeni gelen…” yazısını açık renkli zeminde beyaz bırakıyordu; büyütülen yazı artık koyu renkte. Asistanın sözlüğü “Bu ne?” resimlerini ve ders dili kelimelerini de arıyor; alıştırmalarda geçip tanımı olmayan 11 temel kelimeye (okul, su, ekmek, köpek, üzüm, inek, ışık, öğrenci, bahçe, süt, oyun) tanım eklendi. Bu kelimeler yalnızca aramada kullanılır, seviye listelerine ve sınavlara girmez.
+
 ## 17 Aralık 2026
 
 - **1.55 (60)**: Gizli erişim kaydı — giriş (fuaye) sayfasındaki logoya uzun basıp öğretmen PIN’i girilince “kim ne zaman girdi” listesi açılır; öğrenci girişlerini, karekodla girişleri, silmeleri ve telefon elden ele alınıp uygulama açıldığını kaydeder. Liste yalnızca o cihazda kalır (eşitlenmez, karekodla gitmez, yedeğe girmez). Kumanda: telefonda sekme değiştirince bilgisayar da aynı sekmeye geçer (sayfa yansıtmaya ek).
