@@ -4,6 +4,7 @@ En yeni sürüm üsttedir. Parantezdeki sayı Android sürüm kodudur.
 
 ## 17 Aralık 2026
 
+- **1.55 (60)**: Gizli erişim kaydı — giriş (fuaye) sayfasındaki logoya uzun basıp öğretmen PIN’i girilince “kim ne zaman girdi” listesi açılır; öğrenci girişlerini, karekodla girişleri, silmeleri ve telefon elden ele alınıp uygulama açıldığını kaydeder. Liste yalnızca o cihazda kalır (eşitlenmez, karekodla gitmez, yedeğe girmez). Kumanda: telefonda sekme değiştirince bilgisayar da aynı sekmeye geçer (sayfa yansıtmaya ek).
 - **1.54 (59)**: Tartışma köşesi (Dil egzersizleri sayfasında): görüşünü nedeniyle söyleme, karşı görüşü dinleme, sağlam olmayan nedeni bulma ve cevap verme. Maarif kazanımı T.K.6.17.
 - **1.53 (58)**: 16 Aralık'taki yeniliklerin hepsi telefon uygulamasında. "Yedeği indir" ve "Yedekten geri yükle" telefonda da çalışacak biçimde eklendi.
 - `TELEFONA-KUR.cmd`: başka Android telefonlara karekodla, internetsiz kurulum. Yalnızca kurulum dosyasını paylaşır.

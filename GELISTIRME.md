@@ -56,6 +56,7 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 | Matematik, Fen, Sosyal kelimeleri | `DERS DİLİ:` |
 | Günlük görev, bilmece, konuşma kartı | `YARATICI KÖŞELER` |
 | Tartışma konuları | `TARTIŞMA KÖŞESİ` |
+| Gizli erişim kaydı (kim ne zaman girdi) | `GİZLİ ERİŞİM KAYDI` |
 | Ön bilgi testi | `ÖN BİLGİ TESTİ` |
 | Tekrar kutusu | `TEKRAR KUTUSU` |
 | Filmler | `ÖGDİL SİNEMASI` |
@@ -72,15 +73,15 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 
 Bu bilgisayarda Java 17 ve Android SDK kurulu. İmza anahtarı `android\signing` içinde hazır (GitHub'a gitmez, `.gitignore` içindedir). Gereken hazır parçalar da `android\vendor` içinde (yaklaşık 280 MB, GitHub'a gitmez).
 
-Sürüm numarasını bir artırarak derle. En son hazırlanan 1.54 (59); sıradaki 60'tır:
+Sürüm numarasını bir artırarak derle. En son hazırlanan 1.55 (60); sıradaki 61'dir:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 60 -VersionName 1.55
+powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 61 -VersionName 1.56
 ```
 
 Çıkan `android\Ogdil.apk` dosyasını telefona gönder, üzerine kur. **Eskisini kaldırma**; kaldırırsan kayıtlar silinir.
 
-> Hazır dosya bu klasörün en üstündeki `Ogdil-1.54.apk`. Yeni derlediğin dosyayı da `Ogdil-1.55.apk` gibi adlandırıp buraya koy.
+> Hazır dosya bu klasörün en üstündeki `Ogdil-1.55.apk`. Yeni derlediğin dosyayı da `Ogdil-1.56.apk` gibi adlandırıp buraya koy.
 
 ### Başka telefonlara karekodla kurmak
 
