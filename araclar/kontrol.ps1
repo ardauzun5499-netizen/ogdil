@@ -13,7 +13,21 @@ foreach ($d in 'uygulama\index.html', 'uygulama\logo.webp', 'uygulama\fonts\font
 # 2) Yayımlanmaması gereken dosyalar (imza anahtarı, öğrenci yedeği, kayıt klasörü)
 $yasak = @(Get-ChildItem $kok -Recurse -File -Force | Where-Object {
     $_.FullName -notmatch '\\\.git\\' -and ($_.Name -match '\.keystore$|\.jks$|keystore-password|^ogdil-yedek.*\.json$|\.apk$' -or $_.FullName -match '\\(signing|profil)\\') })
-Write-Sonuc ($yasak.Count -eq 0) 'gizli ya da öğrenciye ait dosya yok'
+# android\signing burada durabilir, ama yalnızca Git onu dışarıda bırakıyorsa
+$imza = @($yasak | Where-Object { $_.FullName.StartsWith((Join-Path $kok 'android\signing\'), 'OrdinalIgnoreCase') })
+if ($imza.Count) {
+  $git = "$env:ProgramFiles\Git\cmd\git.exe"; $korunuyor = $false
+  if (Test-Path $git) {
+    $izlenen = @(& $git -C $kok ls-files -- android/signing)
+    & $git -C $kok check-ignore -q android/signing/ogdil.keystore
+    $korunuyor = ($LASTEXITCODE -eq 0) -and ($izlenen.Count -eq 0)
+  }
+  if ($korunuyor) {
+    $yasak = @($yasak | Where-Object { $imza -notcontains $_ })
+    Write-Host 'DİKKAT imza anahtarı bu klasörde (android\signing). Git onu almaz, ama klasörü birine verirken ya da ziplerken önce çıkar.' -ForegroundColor Yellow
+  }
+}
+Write-Sonuc ($yasak.Count -eq 0) 'sürüme girecek gizli ya da öğrenciye ait dosya yok'
 $yasak | ForEach-Object { Write-Host "       $($_.FullName)" }
 $buyuk = @(Get-ChildItem $kok -Recurse -File -Force | Where-Object { $_.FullName -notmatch '\\\.git\\|\\android\\(vendor|build)\\' -and $_.Length -gt 95MB })
 Write-Sonuc ($buyuk.Count -eq 0) 'GitHub sınırını (100 MB) aşan dosya yok'
@@ -30,13 +44,21 @@ else {
   $p = Start-Process $tarayici -PassThru -WindowStyle Hidden -RedirectStandardOutput $cikti -RedirectStandardError $gunluk -ArgumentList `
     "--headless=new --user-data-dir=`"$gecici\profil`" --no-first-run --allow-file-access-from-files --enable-logging=stderr --virtual-time-budget=9000 --dump-dom `"$adres`""
   if (-not $p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force }
+  # Tarayıcının yardımcı süreçleri çıktı dosyalarını biraz daha açık tutabilir; bırakmalarını bekle (en çok 30 sn)
+  foreach ($dosya in $cikti, $gunluk) {
+    for ($i = 0; $i -lt 120; $i++) {
+      try { [IO.File]::Open($dosya, 'Open', 'Read', 'None').Close(); break } catch { Start-Sleep -Milliseconds 250 }
+    }
+  }
   $dom = if (Test-Path $cikti) { [IO.File]::ReadAllText($cikti) } else { '' }
   Write-Sonuc ($dom.Contains('Giriş Yap') -and $dom.Contains('İçeride neler var')) 'tanıtım sayfası çizildi'
   $hata = @(Get-Content $gunluk -Encoding UTF8 | Where-Object { $_ -match 'Uncaught' })
   Write-Sonuc ($hata.Count -eq 0) 'JavaScript hatası yok'
   $hata | Select-Object -First 5 | ForEach-Object { Write-Host "       $_" }
-  Start-Sleep -Milliseconds 500
-  try { Remove-Item $gecici -Recurse -Force -ErrorAction Stop } catch { }
+  for ($i = 0; $i -lt 10 -and (Test-Path $gecici); $i++) {
+    Start-Sleep -Milliseconds 500
+    try { Remove-Item $gecici -Recurse -Force -ErrorAction Stop } catch { }
+  }
 }
 if ($sorun) { Write-Host "`n$sorun sorun var. Yayımlamadan önce düzelt." -ForegroundColor Red; exit 1 }
 Write-Host "`nHer şey yolunda."

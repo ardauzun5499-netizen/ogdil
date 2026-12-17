@@ -5,7 +5,7 @@
 ## Abonelik bitmeden yapılacaklar
 
 1. **Bu klasörü yedekle.** USB'ye ve GitHub'a birer kopya koy.
-2. **Telefon imza anahtarını ayrıca yedekle:** `%USERPROFILE%\OgdilAndroid\signing`. Bu klasör kaybolursa telefondaki Ögdil'i güncelleyemezsin; silip yeniden kurman gerekir, öğrenci kayıtları da gider. GitHub'a **asla** koyma.
+2. **Telefon imza anahtarını koru:** aslı `%USERPROFILE%\OgdilAndroid\signing`, kopyası bu klasörde `android\signing`. Bu klasörü USB'ye kopyalarsan anahtar da yedeklenir. **Ogdil-Proje'yi birine verirken ya da ziplerken önce `android\signing` klasörünü çıkar;** içinde anahtarın şifresi de var. Anahtar kaybolursa telefondaki Ögdil'i güncelleyemezsin; silip yeniden kurman gerekir, öğrenci kayıtları da gider. GitHub'a **asla** koyma.
 3. **`%USERPROFILE%\OgdilAndroid\vendor` klasörünü yedekle** (yaklaşık 1 GB). APK derlemek için gerekir.
 4. **Claude'daki Ögdil'de öğrenci kaydı varsa yedeğini al.** Son yedek 16 Aralık tarihli (`Masaüstü\ogdil-yedek-claude.json`). Yeni sürümde giriş sayfasındaki **💾 Yedekten geri yükle** ile açılır.
 5. **Büyük ve zor değişiklikleri bu ay iste.** Küçük metin düzeltmelerini sonra kendin yaparsın.
@@ -69,10 +69,9 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 
 ## Telefon uygulamasını (APK) yenilemek
 
-Bu bilgisayarda Java 17 ve Android SDK kurulu. İlk seferde iki klasörü kopyala:
+Bu bilgisayarda Java 17 ve Android SDK kurulu. İmza anahtarı `android\signing` içinde hazır (GitHub'a gitmez, `.gitignore` içindedir). İlk seferde bir klasörü kopyala:
 
 - `OgdilAndroid\vendor` → `android\vendor`
-- `OgdilAndroid\signing` → `android\signing` (GitHub'a gitmez, `.gitignore` içindedir)
 
 Sonra sürüm numarasını bir artırarak derle. Telefondaki son sürüm 1.52 (57) idi; sıradaki 58'dir:
 
