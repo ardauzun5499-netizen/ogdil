@@ -44,6 +44,7 @@ Sonra tarayıcıda `http://localhost:48770` adresine gidin.
 |---|---|
 | `uygulama/` | Uygulamanın kendisi: `index.html`, yazı tipleri, ses ve konuşma tanıma dosyaları |
 | `android/` | Telefon uygulamasının kaynak kodu ve derleme betiği |
+| `lenovo/` | Bir bilgisayarı Ögdil bilgisayarı yapan kurulum dosyaları (Windows ve Linux Mint) |
 | `sinif-sunucusu/` | İsteğe bağlı: öğretmen panelini öğretmenin kendi Google E-Tablosuna bağlayan kod |
 | `araclar/` | Çalıştırma ve yayın öncesi kontrol betikleri |
 | `belgeler/` | Proje metni ve TÜBİTAK hazırlığı |

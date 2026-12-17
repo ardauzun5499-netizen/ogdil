@@ -15,6 +15,7 @@ android/vendor/*
 !android/vendor/README.txt
 *.apk
 *.idsig
+lenovo/hazir/
 
 # Word geçici dosyaları
 ~$*

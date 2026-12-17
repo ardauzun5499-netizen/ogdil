@@ -1,0 +1,94 @@
+# Ogdil OS acilis ekrani (Plymouth). Papagan 12 durakli yolda ilerler.
+# Olculer 1920x1080 cizime goredir, her ekrana oranla sigdirilir.
+Window.SetBackgroundTopColor(0.110, 0.310, 0.710);
+Window.SetBackgroundBottomColor(0.075, 0.200, 0.478);
+
+en = Window.GetWidth();
+boy = Window.GetHeight();
+oran = en / 1920;
+if (boy / 1080 > oran) oran = boy / 1080;
+sol = Window.GetX() + (en - 1920 * oran) / 2;
+ust = Window.GetY() + (boy - 1080 * oran) / 2;
+
+fun resim(ad, g, y) {
+  local.r = Image(ad);
+  return r.Scale(g * oran, y * oran);
+}
+fun koy(hangi, x, y, sira) {
+  local.k = Sprite(hangi);
+  k.SetPosition(sol + x * oran, ust + y * oran, sira);
+  return k;
+}
+
+yol_x[0] = 130;   yol_y[0] = 960;
+yol_x[1] = 283;   yol_y[1] = 921;
+yol_x[2] = 433;   yol_y[2] = 870;
+yol_x[3] = 588;   yol_y[3] = 847;
+yol_x[4] = 745;   yol_y[4] = 870;
+yol_x[5] = 892;   yol_y[5] = 926;
+yol_x[6] = 1047;  yol_y[6] = 955;
+yol_x[7] = 1202;  yol_y[7] = 929;
+yol_x[8] = 1348;  yol_y[8] = 869;
+yol_x[9] = 1499;  yol_y[9] = 825;
+yol_x[10] = 1655; yol_y[10] = 844;
+yol_x[11] = 1800; yol_y[11] = 800;
+
+zemin = koy(resim("zemin.png", 1920, 1080), 0, 0, 0);
+logo = koy(resim("acilis.png", 520, 520), 700, 70, 10);
+
+dolu_resim = resim("dolu.png", 44, 44);
+for (n = 0; n < 12; n++) {
+  durak[n] = koy(dolu_resim, yol_x[n] - 22, yol_y[n] - 22, 2);
+  durak[n].SetOpacity(0);
+}
+yolcu = Sprite(resim("yolcu.png", 96, 112));
+
+hedef = 0;
+gecerli = 0;
+
+fun ciz() {
+  local.yer = gecerli * 11;
+  if (yer > 10.99) yer = 10.99;
+  local.i = Math.Int(yer);
+  local.f = yer - i;
+  local.x = yol_x[i] + (yol_x[i + 1] - yol_x[i]) * f;
+  local.y = yol_y[i] + (yol_y[i + 1] - yol_y[i]) * f;
+  yolcu.SetPosition(sol + (x - 48) * oran, ust + (y - 128) * oran, 5);
+  for (local.d = 0; d < 12; d++) {
+    if (yer + 0.05 >= d) durak[d].SetOpacity(1);
+  }
+}
+
+if (Plymouth.GetMode() == "boot") {
+  selam = koy(resim("selam.png", 800, 90), 560, 610, 10);
+  fun ilerleme(sure, kisim) {
+    if (kisim > hedef) global.hedef = kisim;
+  }
+  Plymouth.SetBootProgressFunction(ilerleme);
+  fun tazele() {
+    if (hedef - gecerli > 0.001) {
+      global.gecerli = gecerli + (hedef - gecerli) * 0.06;
+      ciz();
+    }
+  }
+  Plymouth.SetRefreshFunction(tazele);
+  fun bitti() {
+    global.gecerli = 1;
+    ciz();
+  }
+  Plymouth.SetQuitFunction(bitti);
+} else {
+  # Kapanirken ve yeniden baslarken yol tamamlanmis gorunur.
+  selam = koy(resim("veda.png", 800, 90), 560, 610, 10);
+  gecerli = 1;
+}
+ciz();
+
+# Disk denetimi gibi sistem mesajlari.
+mesaj = Sprite();
+fun mesaj_goster(metin) {
+  local.yazi = Image.Text(metin, 1, 1, 1);
+  mesaj.SetImage(yazi);
+  mesaj.SetPosition(Window.GetX() + (en - yazi.GetWidth()) / 2, Window.GetY() + boy - 40, 20);
+}
+Plymouth.SetMessageFunction(mesaj_goster);

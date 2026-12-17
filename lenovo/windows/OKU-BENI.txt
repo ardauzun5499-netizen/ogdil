@@ -1,0 +1,32 @@
+﻿ÖGDİL - LENOVO B50 (WINDOWS 10)
+
+Bu paket B50'yi "Ögdil bilgisayarı" yapar: açılınca masaüstü yerine Ögdil gelir.
+Yalnızca B50'de çalıştır, kendi bilgisayarında çalıştırma.
+
+KURMADAN ÖNCE
+- B50'deki kendi kullanıcının yönetici olduğundan ve şifresini bildiğinden emin ol.
+  Şifresi yoksa koy; yoksa öğrenciler senin kullanıcına girebilir.
+- Wi-Fi'ye kendi kullanıcınla bir kez bağlan.
+
+KURMAK
+1. Bu klasörün tamamını USB ile B50'ye kopyala.
+2. KUR.cmd dosyasına çift tıkla, izin sorusuna Evet de.
+3. Siyah pencerede EVET yazıp Enter'a bas.
+4. "Tamam" yazınca bilgisayarı yeniden başlat.
+
+KENDİ WINDOWS'UNA GEÇMEK
+1. Ögdil'de Alt + F4'e bas, "Kullanıcı değiştir"i seç.
+   Menü gelmezse Ctrl + Alt + Del, sonra "Oturumu kapat".
+2. Giriş ekranında kendi kullanıcını seç.
+
+ESKİ HÂLİNE DÖNDÜRMEK
+Kendi kullanıcında GERI-AL.cmd dosyasına çift tıkla. Öğrenci kayıtları silinmez.
+
+ÖNEMLİ
+- Öğrenci kayıtları C:\Ogdil\profil klasöründedir. O klasörü silme.
+- KUR.cmd'yi yeniden çalıştırmak kayıtları silmez.
+- Ögdil internetsiz çalışır; sesli okuma ve mikrofon da.
+- Telefondaki kumanda için telefon ile bu bilgisayar aynı ağda olmalı. O ağda internet olması gerekmez:
+  evdeki Wi-Fi ya da telefonun mobil erişim noktası yeter. Wi-Fi tamamen kapalıysa kumanda çalışmaz.
+
+Ses: Piper tr_TR-dfki-medium, CC BY-NC-SA 4.0

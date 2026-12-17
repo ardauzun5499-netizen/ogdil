@@ -81,6 +81,16 @@ powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 59 -Vers
 
 > Hazır dosya bu klasörün en üstündeki `Ogdil-1.53.apk`. İmzası doğrulandı ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
 
+## Lenovo'yu yenilemek
+
+Kurulum dosyaları `lenovo` klasöründe: `windows` (açılışta Ögdil gelir) ve `linux` (Linux Mint ve Ögdil OS görünümü).
+
+1. `lenovo\PAKET-HAZIRLA.cmd` dosyasına çift tıkla. Kurulum dosyalarını en son uygulamayla birleştirir, `lenovo\hazir` klasörünü açar.
+2. Windows için `Ogdil-B50`, Linux için `Ogdil-B50-Linux` klasörünü USB'ye kopyala.
+3. Lenovo'da Ögdil'i kapat. Windows'ta `KUR.cmd`'ye çift tıkla; Linux'ta paketin klasöründe `sudo bash kur.sh` yaz. Öğrenci kayıtları silinmez.
+
+`KUR.cmd`'yi **yalnızca Lenovo'da** çalıştır. Ayrıntılar paketin içindeki `OKU-BENI.txt` dosyasında. Linux betiklerini düzenlersen satır sonlarını LF bırak; hazırlama dosyası bozuksa uyarır.
+
 ## Sürümleri bu bilgisayarda saklamak
 
 Git kurulu, ilk sürüm 17 Aralık 2026'da kaydedildi. İnternet ve hesap gerekmez. Komutları bu klasörde yaz: klasörü aç, adres çubuğuna `powershell` yazıp Enter'a bas.

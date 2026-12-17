@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ögdil OS çizimleri</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* Adresin sonundaki #duvar, #giris, #acilis, #simge, #dolu, #bos hangi resmin çizileceğini seçer. */
+*{margin:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent}
+section{display:none;position:absolute;inset:0}
+.manzara{background:#1c4fb5}
+.manzara svg{position:absolute;inset:0;width:100%;height:100%}
+.rozet{border-radius:50%;border:solid #f5b51f;background:#c9e8fb;overflow:hidden;position:relative}
+.rozet i{position:absolute;inset:0;background:url(logo.webp) no-repeat}
+.ad{font-family:'Baloo 2';font-weight:700;color:#fff;line-height:1;white-space:nowrap;text-align:center}
+.ad b{color:#f5b51f;font-weight:700}
+</style>
+</head>
+<body>
+<section id="s-manzara" class="manzara">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <path fill="#1a48a4" d="M0 690Q240 560 520 660T1080 620T1560 600T1920 650V1080H0Z"/>
+  <path fill="#173e90" d="M0 810Q320 690 700 790T1340 760T1920 770V1080H0Z"/>
+  <path fill="#13337a" d="M0 930Q420 830 860 920T1600 900Q1790 845 1920 850V1080H0Z"/>
+  <g id="duvar-yolu"><path id="yol" fill="none" stroke="#f5b51f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"
+        d="M110 1000C330 900 470 1010 660 930S860 770 1040 790S1290 890 1420 800S1530 690 1440 640"/>
+  <g id="duraklar"></g></g>
+  <g id="zemin-yolu"><path id="yol2" fill="none" stroke="#f5b51f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"
+        d="M130 960C330 930 430 830 640 850S900 980 1110 950S1390 800 1560 830S1740 850 1800 800"/><g id="duraklar2"></g></g>
+</svg>
+</section>
+<section id="s-duvar">
+  <div style="position:absolute;left:1240px;top:150px;width:400px;display:flex;flex-direction:column;align-items:center;gap:26px">
+    <div class="rozet" data-c="330" style="width:330px;height:330px;border-width:13px"><i></i></div>
+    <div class="ad" style="font-size:96px">Ögdil <b>OS</b></div>
+  </div>
+</section>
+<section id="s-acilis">
+  <div style="width:520px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
+    <div class="rozet" data-c="330" style="width:330px;height:330px;border-width:13px"><i></i></div>
+    <div class="ad" style="font-size:96px">Ögdil <b>OS</b></div>
+  </div>
+</section>
+<section id="s-simge"><div class="rozet" data-c="256" style="width:256px;height:256px;border-width:12px"><i></i></div></section>
+<section id="s-dolu"><svg width="44" height="44"><circle cx="22" cy="22" r="17" fill="#f5b51f" stroke="#13337a" stroke-width="6"/></svg></section>
+<section id="s-yolcu"><svg width="96" height="112" style="position:absolute"><path fill="#f5b51f" d="M30 84H66L48 110Z"/></svg><div class="rozet" data-c="96" style="width:96px;height:96px;border-width:6px"><i></i></div></section>
+<section id="s-selam"><div class="ad" style="width:800px;height:90px;font-size:64px;line-height:90px">Hoş geldin!</div></section>
+<section id="s-veda"><div class="ad" style="width:800px;height:90px;font-size:64px;line-height:90px">Güle güle!</div></section>
+<script>
+const v = location.hash.slice(1) || 'duvar';
+const goster = v === 'duvar' ? ['manzara', 'duvar'] : v === 'zemin' ? ['manzara'] : [v];
+document.getElementById(v === 'zemin' ? 'duvar-yolu' : 'zemin-yolu').remove();
+goster.forEach(k => document.getElementById('s-' + k).style.display = 'block');
+
+// 12 durak: uygulamadaki 12 seviye. 8. durak dolu, o da 6. sınıf hedefi.
+const iki = v === 'zemin' ? '2' : '';   // açılış ekranında duraklar boş başlar
+const yol = document.getElementById('yol' + iki), g = document.getElementById('duraklar' + iki), n = yol.getTotalLength();
+for (let i = 0; i < 12; i++) {
+  const p = yol.getPointAtLength(n * i / 11), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', iki ? 12 : i === 7 ? 17 : 12);
+  c.setAttribute('fill', i === 7 && !iki ? '#f5b51f' : '#fff'); c.setAttribute('stroke', '#13337a'); c.setAttribute('stroke-width', 6);
+  g.append(c);
+}
+
+// Rozet: logodaki papağanın başı ve kitabı.
+const r = new Image(); r.onload = () => {
+  const X = 605, Y = 335, R = 325;
+  document.querySelectorAll('.rozet').forEach(d => {
+    const ic = d.clientWidth, o = ic / (2 * R), i = d.firstElementChild;
+    i.style.backgroundSize = r.naturalWidth * o + 'px auto';
+    i.style.backgroundPosition = `${-(X - R) * o}px ${-(Y - R) * o}px`;
+    // Yarım kalan konuşma balonunu gök rengiyle kapat.
+    const k = document.createElement('i'), nk = [[270,40],[425,40],[408,122],[354,186],[404,214],[376,312],[436,322],[438,366],[384,390],[328,418],[270,430]];
+    k.style.cssText = 'background:#c9e8fb;clip-path:polygon(' + nk.map(([x, y]) => `${(x - X + R) * o}px ${(y - Y + R) * o}px`).join(',') + ')';
+    d.append(k);
+  });
+}; r.src = 'logo.webp';
+</script>
+</body>
+</html>

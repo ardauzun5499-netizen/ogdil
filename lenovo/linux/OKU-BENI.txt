@@ -1,0 +1,74 @@
+ÖGDİL BİLGİSAYARI - LENOVO B50, WINDOWS'UN YERİNE
+
+İNTERNET GEREKMEZ: Mint, Ögdil, ses, mikrofon ve Wi-Fi sürücüsü bu USB'den gelir.
+
+DİKKAT: 3. adım B50'deki Windows'u ve BÜTÜN dosyaları siler. Geri getirilemez.
+Önce B50'deki fotoğraf, ödev ve belgeleri başka bir diske kopyala.
+
+1. MINT USB'Sİ HAZIRLA (MSI bilgisayarda)
+   - linuxmint.com adresinden "Linux Mint 22.3 Xfce Edition" dosyasını (ISO) indir.
+   - En az 8 GB'lık boş bir USB belleğe Rufus ya da balenaEtcher ile yazdır.
+     USB'deki her şey silinir. Yazdırırken doğru USB'yi seçtiğine bak.
+   - Bu Ogdil-B50-Linux klasörünü BAŞKA bir USB'ye kopyala.
+
+2. SİLMEDEN DENE (B50'de)
+   - B50 kapalıyken Novo tuşuna bas, Boot Menu'den USB'yi seç.
+   - "Start Linux Mint" ile aç. Bu aşamada diskten hiçbir şey silinmez.
+   - Wi-Fi, ses, klavye ve dokunmatik yüzey çalışıyor mu, bak.
+   - Wi-Fi görünmüyorsa bu klasörde Uçbirim aç ve şunu yaz:  sudo bash wifi.sh
+     Sürücü USB'nin içinden kurulur, internet gerekmez.
+   - Ögdil'i de internetsiz dene: Ogdil-B50-Linux klasörünü aç, boş yere sağ
+     tıkla, "Uçbirimde Aç"ı seç ve şunu yaz:  bash dene.sh
+     Kapatmak için Alt + F4. Hiçbir şey kurulmaz, silinmez.
+   - Bir şey çalışmıyorsa DUR, kurma.
+
+3. WINDOWS'UN YERİNE KUR (B50'de)
+   - Masaüstündeki "Install Linux Mint" simgesine çift tıkla.
+   - Dil: Türkçe, klavye: Türkçe Q.
+   - "Diski sil ve Linux Mint'i kur" seçeneğini seç. Windows burada silinir.
+   - Kendine bir kullanıcı ve şifre aç. "Giriş için şifremi iste" seçili olsun.
+   - "Üçüncü taraf yazılımlarını kur" gibi internet isteyen kutuları boş bırak.
+   - Bitince USB'yi çıkar, yeniden başlat. Sonra USB'yi yeniden tak.
+
+4. ÖGDİL'İ YERLEŞTİR (B50'de)
+   - USB'deki Ogdil-B50-Linux klasörünü aç.
+   - Boş yere sağ tıkla, "Uçbirimde Aç"ı seç ve şunu yaz:
+         sudo bash kur.sh
+   - Şifreni yaz (yazarken görünmez), sonra EVET yaz.
+   - Ögdil, Mint'te hazır gelen Firefox ile açılır. Hiçbir şey indirilmez.
+   - Wi-Fi görünmüyorsa aynı yerde:  sudo bash wifi.sh
+   - "Tamam" yazınca Ögdil simgesi masaüstünde ve menüde olur.
+
+5. ÖGDİL OS GÖRÜNÜMÜ (B50'de)
+   - Aynı yerde şunu yaz:  sudo bash gorunum.sh
+     Şifreni yaz, sonra EVET yaz. İnternet gerekmez.
+   - Duvar kâğıdı, menü düğmesi, giriş ekranı, açılış ekranı ve görünen sistem
+     adı Ögdil OS olur. Altyapı Linux Mint'tir, güncellemeler aynı çalışır.
+   - Masaüstüne saat, takvim ve not kutusu olan mini bir araç gelir. × ile
+     kapanır, menüdeki "Mini araç" ile yeniden açılır. Notların saklanır.
+   - 2. adımda, kurmadan denerken de yazabilirsin: duvar kâğıdı, menü, mini araç
+     ve Ögdil simgesi gelir, yeniden başlatınca hepsi kaybolur.
+   - Wi-Fi ve Bluetooth da açılır. Sağ alttaki ağ simgesinden ağını seçip
+     şifresini bir kez yaz, sonra kendiliğinden bağlanır. Yalnız bağlantıyı
+     yeniden denemek için:  sudo bash baglanti.sh
+   - Bluetooth için, Windows silinmeden önce Lenovo'da USB'deki 2-BLUETOOTH.cmd
+     dosyasını çalıştır, sonra USB'yi MSI bilgisayara tak.
+   - Mint'in kendi görünümüne dönmek için:  sudo bash gorunum.sh geri-al
+
+KULLANIM
+- Bilgisayar normal Linux masaüstüyle açılır. Ögdil simgesine çift tıkla.
+  Ögdil tam ekran açılır, Alt + F4 ile kapanıp masaüstüne döner.
+- İlk açılışta "güvenilmeyen başlatıcı" sorusu çıkarsa "Yine de başlat"ı seç.
+- Mikrofon ilk kullanımda izin sorarsa izin ver.
+- Telefondaki kumanda için bilgisayarı telefonun mobil erişim noktasına ya da
+  telefonla aynı Wi-Fi'ye bağla. O ağda internet olması gerekmez.
+- Öğrenci kayıtları ev klasöründeki ogdil-profil klasöründedir. Silme.
+- Yeni sürüm için 4. adımı yinele, kayıtlar kalır.
+- Ögdil'i kaldırmak için: sudo bash kur.sh geri-al  (kayıtlar silinmez)
+
+İSTEĞE BAĞLI: BİLGİSAYAR YALNIZCA ÖGDİL AÇSIN
+- sudo bash kur.sh yalniz   yazıp yeniden başlat. Masaüstü yerine Ögdil gelir.
+  Alt + F4 menüyü açar: Ögdil'i aç / Bilgisayarı kapat / Yönetici girişi
+- Bu durumda kayıtlar /home/ogdil/ogdil-profil klasöründe, ayrı tutulur.
+- Normal masaüstüne dönmek için: sudo bash kur.sh
+Ses: Piper tr_TR-dfki-medium, CC BY-NC-SA 4.0

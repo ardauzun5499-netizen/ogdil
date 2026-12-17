@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ögdil OS önizleme</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#0b1b40;font-family:Ubuntu,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #f5b51f;outline-offset:2px}
+[hidden]{display:none!important}
+#sahne{position:absolute;left:0;top:0;width:1366px;height:768px;transform-origin:0 0;overflow:hidden;background:#1c4fb5;color:#fff}
+#sahne>section{position:absolute;inset:0}
+.duvar{background:url({{DUVAR}}) center/cover}
+/* Plymouth betigi gibi 1920x1080 olculeriyle cizilir, sonra ekrana sigdirilir. */
+#yol{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(.7115);transform-origin:0 0;background:url({{ZEMIN}})}
+#yol img{position:absolute}
+#yol .du{opacity:0}
+.kutu{position:absolute;left:483px;top:270px;width:400px;padding:24px;border-radius:8px;background:#1f2430;display:grid;gap:14px;font-size:17px}
+.kutu input{font:inherit;padding:10px 12px;border-radius:5px;border:1px solid #6f7a92;background:#fff;color:#13337a;width:100%}
+.ana{background:#f5b51f;color:#13337a;font-weight:700;border-radius:5px;padding:10px 14px;text-align:center}
+.simge{position:absolute;left:16px;width:96px;text-align:center;font-size:14px;padding:6px;border-radius:6px;text-shadow:0 1px 2px #000a}
+.simge:hover{background:#ffffff2b}
+.simge svg,.simge img{display:block;width:52px;height:52px;margin:0 auto 5px}
+#panel{position:absolute;left:0;right:0;bottom:0;height:40px;background:#262a33;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:15px}
+#panel img{width:26px;height:26px}
+#mdug{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:5px;font-weight:700}
+#mdug:hover,#menu button:hover{background:#ffffff22}
+#menu{position:absolute;left:8px;bottom:46px;width:300px;background:#262a33;border-radius:8px;padding:8px;display:grid;font-size:15px}
+#menu button{padding:10px 12px;border-radius:5px}
+#menu hr{border:0;border-top:1px solid #4a5160;margin:6px 4px}
+#mini{position:absolute;right:519px;top:24px;width:288px;padding:14px;background:#13337a;display:grid;gap:8px}
+#saat{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#tarih{color:#f5b51f;font-weight:700;font-size:15px}
+#kapat{position:absolute;right:8px;top:8px;font-size:20px;padding:2px 10px}
+.tak{background:#173e90;padding:8px;font-size:14px}
+.tak header{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding-bottom:4px}
+.tak header button{padding:0 10px;font-size:18px}
+#gunler{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px}
+#gunler b{font-weight:400;color:#b9cdf3}
+#gunler .s{color:#8fabe4}
+#gunler .b{background:#f5b51f;color:#13337a;font-weight:700}
+#mini textarea{font:inherit;font-size:15px;height:88px;resize:none;border:0;padding:6px;background:#fff;color:#13337a;width:100%}
+.pen{position:absolute;left:383px;top:210px;width:600px;background:#f4f5f8;color:#1f2430;border-radius:8px;overflow:hidden;font-size:17px;line-height:1.5}
+.pen header{background:#262a33;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-size:15px}
+.pen div{padding:24px}
+</style>
+</head>
+<body>
+<main id="sahne">
+  <section id="acilis" aria-label="Açılış ekranı"><div id="yol"><img src="{{ACILIS}}" alt="Ögdil OS" style="left:700px;top:70px"><img id="selam" src="{{SELAM}}" alt="Hoş geldin!" style="left:560px;top:610px"><img id="veda" src="{{VEDA}}" alt="Güle güle!" style="left:560px;top:610px"><img id="yolcu" src="{{YOLCU}}" alt="" style="z-index:5"></div></section>
+
+  <section id="giris" class="duvar" aria-label="Giriş ekranı" hidden>
+    <form class="kutu">
+      <strong>Kullanıcı</strong>
+      <input type="text" aria-label="Deneme girişi" placeholder="Önizleme: boş bırak" autocomplete="off">
+      <button class="ana">Giriş yap</button>
+    </form>
+  </section>
+
+  <section id="masa" class="duvar" aria-label="Masaüstü" hidden>
+    <button class="simge" style="top:16px" data-pen="Bilgisayar"><svg viewBox="0 0 52 52"><rect x="4" y="8" width="44" height="29" rx="3" fill="#dfe6f3"/><rect x="8" y="12" width="36" height="21" fill="#1c4fb5"/><path d="M18 45h16l-3-8H21z" fill="#b5c0d6"/></svg>Bilgisayar</button>
+    <button class="simge" style="top:112px" data-pen="Ev klasörü"><svg viewBox="0 0 52 52"><path d="M4 12h16l5 5h23v26H4z" fill="#8bc34a"/><path d="M4 21h44v22H4z" fill="#a5d66a"/></svg>Ev klasörü</button>
+    <button class="simge" style="top:208px" data-pen="Ögdil"><img src="{{SIMGE}}" alt="">Ögdil</button>
+
+    <aside id="mini" aria-label="Mini araç">
+      <button id="kapat" aria-label="Mini aracı kapat">×</button>
+      <div id="saat"></div><div id="tarih"></div>
+      <div class="tak"><header><button data-ay="-1" aria-label="Önceki ay">‹</button><span id="ay"></span><button data-ay="1" aria-label="Sonraki ay">›</button></header><div id="gunler"></div></div>
+      <label for="not">Notlarım</label><textarea id="not"></textarea>
+    </aside>
+
+    <div class="pen" id="pen" role="dialog" aria-labelledby="penad" hidden><header><span id="penad"></span><button id="penkapat" aria-label="Pencereyi kapat">×</button></header><div id="penic"></div></div>
+
+    <nav id="menu" aria-label="Ögdil OS menüsü" hidden>
+      <button data-pen="Ögdil">Ögdil</button>
+      <button data-pen="Firefox">Firefox (internet)</button>
+      <button data-pen="LibreOffice Writer">LibreOffice Writer (yazı)</button>
+      <button data-pen="Dosyalar">Dosyalar</button>
+      <button id="miniac">Mini araç</button>
+      <hr>
+      <button id="yeniden">Yeniden başlat</button>
+    </nav>
+    <div id="panel"><button id="mdug" aria-expanded="false" aria-controls="menu"><img src="{{SIMGE}}" alt="">Ögdil OS</button><span style="flex:1"></span><span id="psaat"></span></div>
+  </section>
+</main>
+<script>
+const $ = k => document.getElementById(k);
+const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+
+function sigdir() {
+  const o = Math.min(innerWidth / 1366, innerHeight / 768);
+  $('sahne').style.transform = `translate(${(innerWidth - 1366 * o) / 2}px,${(innerHeight - 768 * o) / 2}px) scale(${o})`;
+}
+addEventListener('resize', sigdir); sigdir();
+
+const goster = k => ['acilis', 'giris', 'masa'].forEach(s => $(s).hidden = s !== k);
+const YX = [130,283,433,588,745,892,1047,1202,1348,1499,1655,1800], YY = [960,921,870,847,870,926,955,929,869,825,844,800];
+const duraklar = YX.map((x, i) => { const n = new Image(); n.src = '{{DOLU}}'; n.alt = ''; n.className = 'du'; n.style.left = x - 22 + 'px'; n.style.top = YY[i] - 22 + 'px'; $('yol').append(n); return n; });
+function ciz(k) {
+  const y = Math.min(k * 11, 10.99), i = Math.floor(y), f = y - i;
+  $('yolcu').style.left = YX[i] + (YX[i + 1] - YX[i]) * f - 48 + 'px';
+  $('yolcu').style.top = YY[i] + (YY[i + 1] - YY[i]) * f - 128 + 'px';
+  duraklar.forEach((n, d) => n.style.opacity = y + .05 >= d ? 1 : 0);
+}
+let sayac;
+function ac() {
+  const bas = performance.now(); clearInterval(sayac); $('veda').hidden = true; $('selam').hidden = false; ciz(0); goster('acilis');
+  sayac = setInterval(() => { const k = Math.min(1, (performance.now() - bas) / 7000); ciz(k); if (k === 1) { clearInterval(sayac); sayac = setTimeout(() => goster('giris'), 500); } }, 30);
+}
+function kapan() { clearInterval(sayac); $('veda').hidden = false; $('selam').hidden = true; ciz(1); goster('acilis'); sayac = setTimeout(ac, 2500); }
+document.querySelector('.kutu').onsubmit = e => { e.preventDefault(); e.target.reset(); goster('masa'); };
+
+let gosterilen = new Date(), sonGun = '';
+function takvim() {
+  const y = gosterilen.getFullYear(), m = gosterilen.getMonth(), b = new Date(), bas = (new Date(y, m, 1).getDay() + 6) % 7;
+  $('ay').textContent = `${AY[m]} ${y}`;
+  $('gunler').replaceChildren(...['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(t => Object.assign(document.createElement('b'), { textContent: t })),
+    ...Array.from({ length: 42 }, (_, i) => {
+      const g = new Date(y, m, i - bas + 1), s = document.createElement('span');
+      s.textContent = g.getDate(); s.className = g.toDateString() === b.toDateString() ? 'b' : g.getMonth() !== m ? 's' : ''; return s;
+    }));
+}
+function yenile() {
+  const s = new Date(), t = s.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  $('saat').textContent = $('psaat').textContent = t;
+  if (s.toDateString() !== sonGun) { sonGun = s.toDateString(); gosterilen = s; $('tarih').textContent = `${s.getDate()} ${AY[s.getMonth()]} ${s.getFullYear()}, ${GUN[s.getDay()]}`; takvim(); }
+}
+yenile(); setInterval(yenile, 1000);
+document.querySelectorAll('[data-ay]').forEach(d => d.onclick = () => { gosterilen = new Date(gosterilen.getFullYear(), gosterilen.getMonth() + +d.dataset.ay, 1); takvim(); });
+
+const menu = a => { $('menu').hidden = !a; $('mdug').setAttribute('aria-expanded', a); };
+$('mdug').onclick = () => menu($('menu').hidden);
+$('kapat').onclick = () => $('mini').hidden = true;
+$('miniac').onclick = () => { $('mini').hidden = false; menu(false); };
+$('yeniden').onclick = () => { menu(false); $('pen').hidden = true; kapan(); };
+document.querySelectorAll('[data-pen]').forEach(d => d.onclick = () => {
+  const ad = d.dataset.pen; menu(false); $('penad').textContent = ad;
+  $('penic').textContent = ad === 'Ögdil'
+    ? 'Gerçek sistemde Ögdil burada tam ekran açılır, Alt + F4 ile masaüstüne dönülür. Bu önizleme Ögdil’i çalıştırmaz ve ona dokunmaz.'
+    : `Gerçek sistemde ${ad} burada açılır. Önizlemede yalnızca yeri gösteriliyor.`;
+  $('pen').hidden = false; $('penkapat').focus();
+});
+$('penkapat').onclick = () => $('pen').hidden = true;
+addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); $('pen').hidden = true; } });
+ac();
+</script>
+</body>
+</html>
