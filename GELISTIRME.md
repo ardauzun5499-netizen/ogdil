@@ -55,6 +55,7 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 | Yazma görevleri | `DURAK YAZMA GÖREVLERİ` |
 | Matematik, Fen, Sosyal kelimeleri | `DERS DİLİ:` |
 | Günlük görev, bilmece, konuşma kartı | `YARATICI KÖŞELER` |
+| Tartışma konuları | `TARTIŞMA KÖŞESİ` |
 | Ön bilgi testi | `ÖN BİLGİ TESTİ` |
 | Tekrar kutusu | `TEKRAR KUTUSU` |
 | Filmler | `ÖGDİL SİNEMASI` |
@@ -71,15 +72,15 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 
 Bu bilgisayarda Java 17 ve Android SDK kurulu. İmza anahtarı `android\signing` içinde hazır (GitHub'a gitmez, `.gitignore` içindedir). Gereken hazır parçalar da `android\vendor` içinde (yaklaşık 280 MB, GitHub'a gitmez).
 
-Sürüm numarasını bir artırarak derle. En son hazırlanan 1.53 (58); sıradaki 59'dur:
+Sürüm numarasını bir artırarak derle. En son hazırlanan 1.54 (59); sıradaki 60'tır:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 59 -VersionName 1.54
+powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 60 -VersionName 1.55
 ```
 
 Çıkan `android\Ogdil.apk` dosyasını telefona gönder, üzerine kur. **Eskisini kaldırma**; kaldırırsan kayıtlar silinir.
 
-> Hazır dosya bu klasörün en üstündeki `Ogdil-1.53.apk`. Galaxy A30'a kuruldu; açılışı, kayıtları ve karekod kamerası çalıştı. Yeni derlediğin dosyayı da `Ogdil-1.54.apk` gibi adlandırıp buraya koy.
+> Hazır dosya bu klasörün en üstündeki `Ogdil-1.54.apk`. Yeni derlediğin dosyayı da `Ogdil-1.55.apk` gibi adlandırıp buraya koy.
 
 ### Başka telefonlara karekodla kurmak
 

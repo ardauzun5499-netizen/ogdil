@@ -175,6 +175,10 @@ Akran köşesinde öğrenciler arkadaşlarının cümlelerine adsız olarak düz
 
 Öğrenci konuşma kartındaki soruyu sesli cevaplar ve uygulamanın duyduğu cümleyi ekranda görür. Sonra söylemek istediği cümleyi doğru yazımla düzeltir. “Karşılaştır” düğmesi, değişen kelimeleri işaretler; bunlar konuşurken dikkat etmesi gereken kelimelerdir. Öğrenci isterse cümleyi öğretmenine gönderir ve cümle sınıfta adsız olarak birlikte düzeltilir.
 
+## Tartışma Köşesi
+
+Öğrenci altı konudan birinde tarafını seçer ve görüşünü nedeniyle birlikte söyler ya da yazar. Ögdil karşı görüşü seslendirir; öğrenci bu görüşün nedenini ve verilen nedenler içinde sağlam olmayanı bulur. Sonra görüşe katıldığını, bir yanını doğru bulduğunu ya da katılmadığını nedeniyle söyler. Karşı görüşler hazır metinlerdir; uygulama öğrencinin görüşüne not vermez. Öğrenci isterse söylediklerini öğretmenine gönderir. Etkinlik, Maarif Modeli 6. sınıf T.K.6.17 “Sözlü olarak tartışmaya katılabilme” öğrenme çıktısına hazırlar; asıl tartışma sınıfta, arkadaşlarla yüz yüze yapılır.
+
 ## Bir Ay Sonra: Kompozisyon
 
 Öğrencinin ilk cümlesinden 30 gün sonra “Kompozisyon yolculuğum” sayfası açılır; öğretmen bu sayfayı daha erken de açabilir. Öğrenci kompozisyonunu bir ay boyunca biriktirdiği malzemeyle yazar:
@@ -200,6 +204,7 @@ Her hafta yenilenen dil egzersizleri yer alır:
 - haftanın deyimi ya da atasözü
 - bilmece köşesi
 - konuşma kartları
+- tartışma köşesi
 - gerçek hayatta Türkçe kullanmayı gerektiren görevler
 - kısa bir test
 
