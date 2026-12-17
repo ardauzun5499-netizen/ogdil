@@ -28,6 +28,7 @@ import android.view.accessibility.AccessibilityManager;
 import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -57,6 +58,9 @@ public class MainActivity extends Activity {
     private static final int REQ_KAMERA = 3;
     /** The page's camera request (karekod) while Android asks the user. */
     private PermissionRequest kameraIstek;
+    private static final int REQ_DOSYA = 4;
+    /** The page's file request (yedek) while the phone's file picker is open. */
+    private ValueCallback<Uri[]> dosyaIstek;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private WebView web;
@@ -147,6 +151,23 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequestCanceled(PermissionRequest r) { if (kameraIstek == r) kameraIstek = null; }
+
+            /** "Yedekten geri yükle": the page asks for a file, the phone's own file picker opens. */
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (dosyaIstek != null) dosyaIstek.onReceiveValue(null);
+                dosyaIstek = cb;
+                // Any type: many file managers do not know .json, so a JSON filter would hide the backup.
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try {
+                    startActivityForResult(Intent.createChooser(i, "Yedek dosyasını seç"), REQ_DOSYA);
+                } catch (ActivityNotFoundException e) {
+                    dosyaIstek = null;
+                    toast("Dosya seçecek uygulama bulunamadı.");
+                    return false;
+                }
+                return true;
+            }
         });
         web.addJavascriptInterface(new Bridge(), "OgdilAndroid");
         buyutec = new Buyutec(web);
@@ -494,6 +515,14 @@ public class MainActivity extends Activity {
     }
 
     // ---------------------------------------------------------------- Lifecycle
+
+    @Override
+    protected void onActivityResult(int req, int sonuc, Intent veri) {
+        if (req != REQ_DOSYA) { super.onActivityResult(req, sonuc, veri); return; }
+        // Always answer, also when the user cancels: otherwise the page's button stays dead.
+        if (dosyaIstek != null) dosyaIstek.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(sonuc, veri));
+        dosyaIstek = null;
+    }
 
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {

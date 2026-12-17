@@ -3818,7 +3818,8 @@ const buGiris=()=>CL.uid?'':`<div class="panel newf" style="margin-top:22px"><h2
 
 /* Yedek dosyası: öğretmen bütün sınıfı, öğrenci yalnızca kendi kaydını indirir */
 function yedekIndir(){const t=teacherNow(),o={ogdilYedek:1,t:Date.now(),profiles:t?Object.fromEntries(Object.entries(Object.assign({},DB.uzak,DB.profiles)).filter(([,p])=>p&&!p.demo)):st&&!st.demo?{[st.id]:st}:{}};if(t)o.sinif=buSinif();
-  const u=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download='ogdil-yedek-'+today()+'.json';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+  const fn='ogdil-yedek-'+today()+'.json',b=new Blob([JSON.stringify(o)],{type:'application/json'});if(SP.dl){SP.dl.save({filename:fn,data:b}).catch(()=>{});return}
+  const u=URL.createObjectURL(b),x=document.createElement('a');x.href=u;x.download=fn;document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 async function yedekYukle(f){const o=JSON.parse(await f.text());if(!o||o.ogdilYedek!==1||!esNesne(o.profiles))throw new Error('biçim');let n=0;const ogt=teacherNow();
   Object.entries(o.profiles).slice(0,500).forEach(([id,v])=>{if(!esIdOk(id)||!esNesne(v)||!v.ad)return;v=buTemiz(v);v.id=id;v.ad=String(v.ad).slice(0,40);v.sinif=String(v.sinif||'').slice(0,20);const s=buYer(id);if(s){const y=esKat(esTam(s),esTam(v),null);Object.keys(s).forEach(k=>{delete s[k]});Object.assign(s,esTam(y))}else DB.profiles[id]=esTam(v);n++});
   if(ogt&&esNesne(o.sinif)){const s=buTemiz(o.sinif);if(!DB.odev&&esNesne(s.odev)&&s.odev.metin)DB.odev=s.odev;['havuz','akran','filmler'].forEach(k=>{if(!(DB[k]||[]).length&&Array.isArray(s[k]))DB[k]=k==='havuz'?s[k].map(cleanW).filter(Boolean):s[k]});if(!DB.karne&&s.karne)DB.karne=String(s.karne)}

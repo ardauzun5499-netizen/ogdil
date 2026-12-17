@@ -6,7 +6,7 @@
 
 1. **Bu klasörü yedekle.** USB'ye ve GitHub'a birer kopya koy.
 2. **Telefon imza anahtarını koru:** aslı `%USERPROFILE%\OgdilAndroid\signing`, kopyası bu klasörde `android\signing`. Bu klasörü USB'ye kopyalarsan anahtar da yedeklenir. **Ogdil-Proje'yi birine verirken ya da ziplerken önce `android\signing` klasörünü çıkar;** içinde anahtarın şifresi de var. Anahtar kaybolursa telefondaki Ögdil'i güncelleyemezsin; silip yeniden kurman gerekir, öğrenci kayıtları da gider. GitHub'a **asla** koyma.
-3. **`%USERPROFILE%\OgdilAndroid\vendor` klasörünü yedekle** (yaklaşık 1 GB). APK derlemek için gerekir.
+3. **APK derlemek için gereken parçalar** da bu klasörde (`android\vendor`). Klasörün tamamını kopyalaman yeter. Java 17 ve Android SDK ise bilgisayara ayrıca kurulur.
 4. **Claude'daki Ögdil'de öğrenci kaydı varsa yedeğini al.** Son yedek 16 Aralık tarihli (`Masaüstü\ogdil-yedek-claude.json`). Yeni sürümde giriş sayfasındaki **💾 Yedekten geri yükle** ile açılır.
 5. **Büyük ve zor değişiklikleri bu ay iste.** Küçük metin düzeltmelerini sonra kendin yaparsın.
 
@@ -69,19 +69,17 @@ Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlı
 
 ## Telefon uygulamasını (APK) yenilemek
 
-Bu bilgisayarda Java 17 ve Android SDK kurulu. İmza anahtarı `android\signing` içinde hazır (GitHub'a gitmez, `.gitignore` içindedir). İlk seferde bir klasörü kopyala:
+Bu bilgisayarda Java 17 ve Android SDK kurulu. İmza anahtarı `android\signing` içinde hazır (GitHub'a gitmez, `.gitignore` içindedir). Gereken hazır parçalar da `android\vendor` içinde (yaklaşık 280 MB, GitHub'a gitmez).
 
-- `OgdilAndroid\vendor` → `android\vendor`
-
-Sonra sürüm numarasını bir artırarak derle. Telefondaki son sürüm 1.52 (57) idi; sıradaki 58'dir:
+Sürüm numarasını bir artırarak derle. En son hazırlanan 1.53 (58); sıradaki 59'dur:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 58 -VersionName 1.53
+powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 59 -VersionName 1.54
 ```
 
 Çıkan `android\Ogdil.apk` dosyasını telefona gönder, üzerine kur. **Eskisini kaldırma**; kaldırırsan kayıtlar silinir.
 
-> Bu klasördeki sayfadan APK derlendi ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
+> Hazır dosya bu klasörün en üstündeki `Ogdil-1.53.apk`. İmzası doğrulandı ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
 
 ## Sürümleri bu bilgisayarda saklamak
 

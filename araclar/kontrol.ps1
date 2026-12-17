@@ -13,10 +13,20 @@ foreach ($d in 'uygulama\index.html', 'uygulama\logo.webp', 'uygulama\fonts\font
 # 2) Yayımlanmaması gereken dosyalar (imza anahtarı, öğrenci yedeği, kayıt klasörü)
 $yasak = @(Get-ChildItem $kok -Recurse -File -Force | Where-Object {
     $_.FullName -notmatch '\\\.git\\' -and ($_.Name -match '\.keystore$|\.jks$|keystore-password|^ogdil-yedek.*\.json$|\.apk$' -or $_.FullName -match '\\(signing|profil)\\') })
+$git = "$env:ProgramFiles\Git\cmd\git.exe"
+# Git bu dosyayı sürümlerin dışında mı bırakıyor? (Telefon uygulaması Ogdil-*.apk gibi)
+function Test-GitDisi($dosya) {
+  if (-not (Test-Path $git)) { return $false }
+  $yol = $dosya.FullName.Substring($kok.Length + 1).Replace('\', '/')
+  if (@(& $git -C $kok ls-files -- $yol).Count) { return $false }
+  & $git -C $kok check-ignore -q -- $yol
+  return $LASTEXITCODE -eq 0
+}
+$yasak = @($yasak | Where-Object { -not ($_.Extension -eq '.apk' -and (Test-GitDisi $_)) })
 # android\signing burada durabilir, ama yalnızca Git onu dışarıda bırakıyorsa
 $imza = @($yasak | Where-Object { $_.FullName.StartsWith((Join-Path $kok 'android\signing\'), 'OrdinalIgnoreCase') })
 if ($imza.Count) {
-  $git = "$env:ProgramFiles\Git\cmd\git.exe"; $korunuyor = $false
+  $korunuyor = $false
   if (Test-Path $git) {
     $izlenen = @(& $git -C $kok ls-files -- android/signing)
     & $git -C $kok check-ignore -q android/signing/ogdil.keystore
@@ -29,7 +39,7 @@ if ($imza.Count) {
 }
 Write-Sonuc ($yasak.Count -eq 0) 'sürüme girecek gizli ya da öğrenciye ait dosya yok'
 $yasak | ForEach-Object { Write-Host "       $($_.FullName)" }
-$buyuk = @(Get-ChildItem $kok -Recurse -File -Force | Where-Object { $_.FullName -notmatch '\\\.git\\|\\android\\(vendor|build)\\' -and $_.Length -gt 95MB })
+$buyuk = @(Get-ChildItem $kok -Recurse -File -Force | Where-Object { $_.FullName -notmatch '\\\.git\\|\\android\\(vendor|build)\\' -and $_.Length -gt 95MB -and -not (Test-GitDisi $_) })
 Write-Sonuc ($buyuk.Count -eq 0) 'GitHub sınırını (100 MB) aşan dosya yok'
 
 # 3) Uygulama açılıyor mu? Görünmez bir tarayıcıda, geçici bir profille açar; gerçek kayıtlara dokunmaz.
