@@ -1,0 +1,1 @@
+{"surum": "dfki-1.13.8-int8", "ph": {"glue": "ph-glue.js.gz", "api": "ph-api.js.gz", "wasm": ["ph.wasm.gz"], "veri": ["ph.data.gz"]}, "tts": {"glue": "tts-glue.js.gz", "api": "tts-api.js.gz", "wasm": ["tts.wasm.gz"], "veri": ["model.data.gz"]}}

@@ -1,0 +1,224 @@
+# ÖGDİL Klavye sözlüğü: internetsiz çeviri. Sekmeyle ayrılmış sütunlar:
+# Türkçe	English	العربية	فارسی	Русский	Українська
+# Yeni kelime eklemek için aynı biçimde bir satır ekleyip build.ps1'i çalıştırın.
+# --- Uygulamadaki kelimeler (8 seviye) ---
+merhaba	hello	مرحبا	سلام	привет	привіт
+günaydın	good morning	صباح الخير	صبح بخیر	доброе утро	доброго ранку
+selam	hi, greeting	سلام	سلام	привет	привіт
+ad	name	اسم	نام	имя	ім'я
+tanışmak	to meet	يتعرّف	آشنا شدن	знакомиться	знайомитися
+arkadaş	friend	صديق	دوست	друг	друг
+nasıl	how	كيف	چطور	как	як
+iyi	good, fine	جيد	خوب	хороший	добрий
+teşekkür	thanks	شكر	تشکر	спасибо	дякую
+lütfen	please	من فضلك	لطفاً	пожалуйста	будь ласка
+ülke	country	بلد	کشور	страна	країна
+dil	language	لغة	زبان	язык	мова
+aile	family	عائلة	خانواده	семья	сім'я
+kardeş	sibling	أخ / أخت	خواهر / برادر	брат / сестра	брат / сестра
+dede	grandfather	جدّ	پدربزرگ	дедушка	дідусь
+babaanne	grandmother (father's mother)	جدّة (أم الأب)	مادربزرگ (مادرِ پدر)	бабушка (мать отца)	бабуся (мати батька)
+amca	uncle (father's brother)	عمّ	عمو	дядя (брат отца)	дядько (брат батька)
+teyze	aunt (mother's sister)	خالة	خاله	тётя (сестра матери)	тітка (сестра матері)
+ev	house, home	بيت	خانه	дом	дім
+anne	mother	أمّ	مادر	мама	мама
+baba	father	أب	پدر	папа	тато
+anneanne	grandmother (mother's mother)	جدّة (أم الأم)	مادربزرگ (مادرِ مادر)	бабушка (мать матери)	бабуся (мати матері)
+dayı	uncle (mother's brother)	خال	دایی	дядя (брат матери)	дядько (брат матері)
+yaş	age	عمر	سن	возраст	вік
+sınıf	classroom, grade	صفّ	کلاس	класс	клас
+öğretmen	teacher	معلّم	معلم	учитель	вчитель
+kalem	pencil, pen	قلم	مداد	карандаш	олівець
+defter	notebook	دفتر	دفتر	тетрадь	зошит
+makas	scissors	مقصّ	قیچی	ножницы	ножиці
+çanta	bag	حقيبة	کیف	сумка	сумка
+kütüphane	library	مكتبة	کتابخانه	библиотека	бібліотека
+park	park	حديقة	پارک	парк	парк
+hastane	hospital	مستشفى	بیمارستان	больница	лікарня
+otobüs	bus	حافلة	اتوبوس	автобус	автобус
+sağ	right	يمين	راست	правый	правий
+sol	left	يسار	چپ	левый	лівий
+kahvaltı	breakfast	فطور	صبحانه	завтрак	сніданок
+peynir	cheese	جبن	پنیر	сыр	сир
+zeytin	olive	زيتون	زیتون	оливка	оливка
+simit	simit (sesame bread ring)	سميت (كعك بالسمسم)	سیمیت (نان حلقه‌ای کنجدی)	симит (бублик с кунжутом)	симіт (бублик з кунжутом)
+çorba	soup	شوربة	سوپ	суп	суп
+pilav	rice (cooked)	أرزّ	پلو	плов (рис)	плов (рис)
+tatlı	dessert; sweet	حلوى	شیرینی	десерт; сладкий	десерт; солодкий
+misafir	guest	ضيف	مهمان	гость	гість
+bayram	holiday, festival	عيد	عید	праздник	свято
+hediye	gift	هدية	هدیه	подарок	подарунок
+şeker	sugar; candy	سكّر؛ حلوى	شکر؛ آب‌نبات	сахар; конфета	цукор; цукерка
+sofra	dining table (set for a meal)	سفرة	سفره	накрытый стол	накритий стіл
+sabah	morning	صباح	صبح	утро	ранок
+akşam	evening	مساء	عصر، شب	вечер	вечір
+gece	night	ليل	شب	ночь	ніч
+saat	clock; hour	ساعة	ساعت	часы; час	годинник; година
+hafta	week	أسبوع	هفته	неделя	тиждень
+ilkbahar	spring	ربيع	بهار	весна	весна
+yaz	summer	صيف	تابستان	лето	літо
+sonbahar	autumn	خريف	پاییز	осень	осінь
+kış	winter	شتاء	زمستان	зима	зима
+sıcak	hot	حارّ	گرم	жаркий, горячий	гарячий, спекотний
+soğuk	cold	بارد	سرد	холодный	холодний
+takvim	calendar	تقويم	تقویم	календарь	календар
+baş	head	رأس	سر	голова	голова
+göz	eye	عين	چشم	глаз	око
+kulak	ear	أذن	گوش	ухо	вухо
+burun	nose	أنف	بینی	нос	ніс
+ağız	mouth	فم	دهان	рот	рот
+el	hand	يد	دست	рука	рука
+ayak	foot	قدم	پا	нога	нога
+doktor	doctor	طبيب	دکتر	врач	лікар
+ilaç	medicine	دواء	دارو	лекарство	ліки
+ateş	fever; fire	حُمّى؛ نار	تب؛ آتش	температура; огонь	температура; вогонь
+spor	sport	رياضة	ورزش	спорт	спорт
+top	ball	كرة	توپ	мяч	м'яч
+orman	forest	غابة	جنگل	лес	ліс
+nehir	river	نهر	رودخانه	река	річка
+göl	lake	بحيرة	دریاچه	озеро	озеро
+ada	island	جزيرة	جزیره	остров	острів
+plaj	beach	شاطئ	ساحل	пляж	пляж
+harita	map	خريطة	نقشه	карта	карта
+bavul	suitcase	حقيبة سفر	چمدان	чемодан	валіза
+bilet	ticket	تذكرة	بلیت	билет	квиток
+tren	train	قطار	قطار	поезд	потяг
+uçak	airplane	طائرة	هواپیما	самолёт	літак
+kamp	camp	مخيّم	اردو	лагерь	табір
+manzara	view, scenery	منظر	منظره	вид, пейзаж	краєвид
+meslek	profession, job	مهنة	شغل	профессия	професія
+mühendis	engineer	مهندس	مهندس	инженер	інженер
+hemşire	nurse	ممرّضة	پرستار	медсестра	медсестра
+aşçı	cook	طبّاخ	آشپز	повар	кухар
+pilot	pilot	طيّار	خلبان	пилот	пілот
+çiftçi	farmer	مزارع	کشاورز	фермер	фермер
+bilim	science	علم	علم	наука	наука
+hayal	dream, imagination	خيال	رؤیا، خیال	мечта	мрія
+gelecek	future	مستقبل	آینده	будущее	майбутнє
+çalışkan	hardworking	مجتهد	سخت‌کوش	трудолюбивый	працьовитий
+merak	curiosity	حبّ الاستطلاع	کنجکاوی	любопытство	цікавість
+başarı	success	نجاح	موفقیت	успех	успіх
+# --- Sık kullanılan kelimeler ---
+evet	yes	نعم	بله	да	так
+hayır	no	لا	نه	нет	ні
+ben	I	أنا	من	я	я
+sen	you	أنت	تو	ты	ти
+o	he, she, it; that	هو، هي	او؛ آن	он, она; то	він, вона; те
+biz	we	نحن	ما	мы	ми
+siz	you (plural, polite)	أنتم	شما	вы	ви
+onlar	they	هم	آن‌ها	они	вони
+bu	this	هذا	این	это	це
+şu	that	ذلك	آن	то	те
+ne	what	ماذا	چه	что	що
+kim	who	مَن	چه کسی	кто	хто
+nerede	where	أين	کجا	где	де
+ne zaman	when	متى	کی	когда	коли
+neden	why	لماذا	چرا	почему	чому
+kaç	how many	كم	چند	сколько	скільки
+var	there is	يوجد	هست	есть	є
+yok	there is not	لا يوجد	نیست	нет	немає
+okul	school	مدرسة	مدرسه	школа	школа
+kitap	book	كتاب	کتاب	книга	книжка
+silgi	eraser	ممحاة	پاک‌کن	ластик	гумка
+masa	table	طاولة	میز	стол	стіл
+sıra	school desk; turn	مقعد؛ دور	نیمکت؛ نوبت	парта; очередь	парта; черга
+tahta	board	سبّورة	تخته	доска	дошка
+ders	lesson	درس	درس	урок	урок
+ödev	homework	واجب	تکلیف	домашнее задание	домашнє завдання
+soru	question	سؤال	سؤال	вопрос	питання
+cevap	answer	جواب	جواب	ответ	відповідь
+öğrenci	student	طالب	دانش‌آموز	ученик	учень
+müdür	principal, manager	مدير	مدیر	директор	директор
+kapı	door	باب	در	дверь	двері
+pencere	window	نافذة	پنجره	окно	вікно
+su	water	ماء	آب	вода	вода
+ekmek	bread	خبز	نان	хлеб	хліб
+süt	milk	حليب	شیر	молоко	молоко
+çay	tea	شاي	چای	чай	чай
+yemek	food; to eat	طعام؛ يأكل	غذا؛ خوردن	еда; есть	їжа; їсти
+içmek	to drink	يشرب	نوشیدن	пить	пити
+elma	apple	تفّاحة	سیب	яблоко	яблуко
+et	meat	لحم	گوشت	мясо	м'ясо
+tavuk	chicken	دجاج	مرغ	курица	курка
+yumurta	egg	بيضة	تخم‌مرغ	яйцо	яйце
+meyve	fruit	فاكهة	میوه	фрукт	фрукт
+sebze	vegetable	خضار	سبزی	овощ	овоч
+gitmek	to go	يذهب	رفتن	идти	іти
+gelmek	to come	يأتي	آمدن	приходить	приходити
+okumak	to read	يقرأ	خواندن	читать	читати
+yazmak	to write	يكتب	نوشتن	писать	писати
+konuşmak	to speak	يتكلّم	صحبت کردن	говорить	говорити
+dinlemek	to listen	يستمع	گوش دادن	слушать	слухати
+bakmak	to look	ينظر	نگاه کردن	смотреть	дивитися
+görmek	to see	يرى	دیدن	видеть	бачити
+anlamak	to understand	يفهم	فهمیدن	понимать	розуміти
+bilmek	to know	يعرف	دانستن	знать	знати
+istemek	to want	يريد	خواستن	хотеть	хотіти
+sevmek	to love, to like	يحبّ	دوست داشتن	любить	любити
+oynamak	to play	يلعب	بازی کردن	играть	грати
+uyumak	to sleep	ينام	خوابیدن	спать	спати
+oturmak	to sit	يجلس	نشستن	сидеть	сидіти
+kalkmak	to stand up	يقوم	بلند شدن	вставать	вставати
+açmak	to open	يفتح	باز کردن	открывать	відкривати
+kapatmak	to close	يغلق	بستن	закрывать	закривати
+yardım	help	مساعدة	کمک	помощь	допомога
+özür dilerim	I am sorry	آسف	ببخشید	извините	вибачте
+anlamadım	I didn't understand	لم أفهم	نفهمیدم	я не понял	я не зрозумів
+güle güle	goodbye	مع السلامة	خداحافظ	до свидания	до побачення
+hoşça kal	goodbye (said when leaving)	وداعًا	خداحافظ	пока	бувай
+bugün	today	اليوم	امروز	сегодня	сьогодні
+yarın	tomorrow	غدًا	فردا	завтра	завтра
+dün	yesterday	أمس	دیروز	вчера	учора
+şimdi	now	الآن	الان	сейчас	зараз
+gün	day	يوم	روز	день	день
+ay	month; moon	شهر؛ قمر	ماه	месяц; луна	місяць
+yıl	year	سنة	سال	год	рік
+pazartesi	Monday	الإثنين	دوشنبه	понедельник	понеділок
+salı	Tuesday	الثلاثاء	سه‌شنبه	вторник	вівторок
+çarşamba	Wednesday	الأربعاء	چهارشنبه	среда	середа
+perşembe	Thursday	الخميس	پنجشنبه	четверг	четвер
+cuma	Friday	الجمعة	جمعه	пятница	п'ятниця
+cumartesi	Saturday	السبت	شنبه	суббота	субота
+pazar	Sunday; market	الأحد؛ سوق	یکشنبه؛ بازار	воскресенье; рынок	неділя; ринок
+bir	one	واحد	یک	один	один
+iki	two	اثنان	دو	два	два
+üç	three	ثلاثة	سه	три	три
+dört	four	أربعة	چهار	четыре	чотири
+beş	five	خمسة	پنج	пять	п'ять
+altı	six	ستة	شش	шесть	шість
+yedi	seven	سبعة	هفت	семь	сім
+sekiz	eight	ثمانية	هشت	восемь	вісім
+dokuz	nine	تسعة	نه	девять	дев'ять
+on	ten	عشرة	ده	десять	десять
+yüz	hundred; face	مئة؛ وجه	صد؛ صورت	сто; лицо	сто; обличчя
+kırmızı	red	أحمر	قرمز	красный	червоний
+mavi	blue	أزرق	آبی	синий	синій
+sarı	yellow	أصفر	زرد	жёлтый	жовтий
+yeşil	green	أخضر	سبز	зелёный	зелений
+siyah	black	أسود	سیاه	чёрный	чорний
+beyaz	white	أبيض	سفید	белый	білий
+büyük	big	كبير	بزرگ	большой	великий
+küçük	small	صغير	کوچک	маленький	маленький
+güzel	beautiful, nice	جميل	زیبا	красивый	гарний
+kötü	bad	سيّئ	بد	плохой	поганий
+yeni	new	جديد	جدید	новый	новий
+eski	old	قديم	قدیمی	старый	старий
+çok	very; many	كثير؛ جدًّا	خیلی	очень; много	дуже; багато
+az	few, little	قليل	کم	мало	мало
+mutlu	happy	سعيد	خوشحال	счастливый	щасливий
+üzgün	sad	حزين	ناراحت	грустный	сумний
+hasta	sick	مريض	بیمار	больной	хворий
+aç	hungry	جائع	گرسنه	голодный	голодний
+yorgun	tired	متعب	خسته	усталый	втомлений
+kedi	cat	قطّة	گربه	кошка	кішка
+köpek	dog	كلب	سگ	собака	собака
+kuş	bird	طائر	پرنده	птица	птах
+araba	car	سيارة	ماشین	машина	машина
+yol	road, way	طريق	راه	дорога	дорога
+şehir	city	مدينة	شهر	город	місто
+deniz	sea	بحر	دریا	море	море
+güneş	sun	شمس	خورشید	солнце	сонце
+yağmur	rain	مطر	باران	дождь	дощ
+kar	snow	ثلج	برف	снег	сніг
+türkçe	Turkish (language)	اللغة التركية	ترکی	турецкий язык	турецька мова
+türkiye	Türkiye	تركيا	ترکیه	Турция	Туреччина

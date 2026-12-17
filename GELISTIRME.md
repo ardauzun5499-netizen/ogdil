@@ -1,0 +1,108 @@
+# Ögdil'i Claude olmadan geliştirmek
+
+Ögdil artık Claude'a bağlı değil. Uygulamanın tamamı bu klasörde; açmak, değiştirmek ve dağıtmak için üyelik gerekmez.
+
+## Abonelik bitmeden yapılacaklar
+
+1. **Bu klasörü yedekle.** USB'ye ve GitHub'a birer kopya koy.
+2. **Telefon imza anahtarını ayrıca yedekle:** `%USERPROFILE%\OgdilAndroid\signing`. Bu klasör kaybolursa telefondaki Ögdil'i güncelleyemezsin; silip yeniden kurman gerekir, öğrenci kayıtları da gider. GitHub'a **asla** koyma.
+3. **`%USERPROFILE%\OgdilAndroid\vendor` klasörünü yedekle** (yaklaşık 1 GB). APK derlemek için gerekir.
+4. **Claude'daki Ögdil'de öğrenci kaydı varsa yedeğini al.** Son yedek 16 Aralık tarihli (`Masaüstü\ogdil-yedek-claude.json`). Yeni sürümde giriş sayfasındaki **💾 Yedekten geri yükle** ile açılır.
+5. **Büyük ve zor değişiklikleri bu ay iste.** Küçük metin düzeltmelerini sonra kendin yaparsın.
+
+## Bir şeyi değiştirmek
+
+Gereken tek program bir metin düzenleyici: [Visual Studio Code](https://code.visualstudio.com) ücretsizdir.
+
+1. `uygulama\index.html` dosyasını aç.
+2. `Ctrl+F` ile ekranda gördüğün yazıyı ara.
+3. Yazıyı değiştir, `Ctrl+S` ile kaydet.
+4. `CALISTIR.cmd` ile aç, değişikliğe bak. Açıksa sayfayı `F5` ile yenile.
+5. Kontrolü çalıştır:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File araclar\kontrol.ps1
+```
+
+`SORUN` yazarsa `Ctrl+Z` ile geri al ya da GitHub'daki son sağlam sürüme dön.
+
+**En sık yapılan hata:** Metinler tek tırnak içindedir. İçine kesme işareti yazacaksan düz `'` değil, kıvrık `’` kullan: `Ankara’ya`. Düz tırnak bütün uygulamayı durdurur.
+
+### Yeni kelime eklemek
+
+`v:[` ile başlayan listelerde her kelime şu düzendedir: kelime, resim, anlam, örnek cümle, İngilizcesi.
+
+```js
+['kutlamak','🥳','Özel bir günü sevinçle anmak.','Bayramı ailemle kutluyorum.','to celebrate'],
+```
+
+Bir satırı kopyala, altına yapıştır, içini değiştir. Sondaki virgülü unutma.
+
+**Sırayı bozma:** Günlük görevlerde (`GUNG`) yeni satırı hep en sona ekle. Öğrencinin ilerlemesi sıra numarasıyla tutulur; araya eklersen kayıtlar kayar.
+
+## Kod haritası
+
+Bölüm başlıklarını `Ctrl+F` ile ara; satır numaraları değişir, başlıklar değişmez.
+
+| Değiştireceğin şey | Aranacak yazı |
+|---|---|
+| Durakların kelimeleri, kalıpları, hikâyeleri | `İÇERİK ----------` |
+| İleri duraklar (B1–C2) | `İLERİ YOLCULUK` |
+| 1. durak (A0, Gürcistan) ve resimli sorular | `1. DURAK (A0` |
+| 6. sınıfa göre dil bilgisi | `6. SINIF UYARLAMASI` |
+| Sınavdaki soru sayısı ve zorluk | `ZORLUK BASAMAKLARI` |
+| Kazanım eşleştirmeleri | `ÖĞRENME ÇIKTILARI`, `MAARİF ESASLI` |
+| Yazma görevleri | `DURAK YAZMA GÖREVLERİ` |
+| Matematik, Fen, Sosyal kelimeleri | `DERS DİLİ:` |
+| Günlük görev, bilmece, konuşma kartı | `YARATICI KÖŞELER` |
+| Ön bilgi testi | `ÖN BİLGİ TESTİ` |
+| Tekrar kutusu | `TEKRAR KUTUSU` |
+| Filmler | `ÖGDİL SİNEMASI` |
+| Öğretmen dönütü | `DÖNÜT DESTEĞİ` |
+| Öğretmen paneli | `ÖĞRETMEN PANELİ` |
+| Sertifika | `SERTİFIKA ----------` |
+| Papağan asistan | `ÖGDİL ASİSTANI` |
+| Büyüteç ve görme desteği | `GÖRME DESTEĞİ ----------` |
+| Bilgisayar–telefon eşitleme | `LENOVO–TELEFON` |
+| Proje hakkında sayfası | `function vProje` |
+| Renkler | dosyanın başındaki `:root` |
+
+## Telefon uygulamasını (APK) yenilemek
+
+Bu bilgisayarda Java 17 ve Android SDK kurulu. İlk seferde iki klasörü kopyala:
+
+- `OgdilAndroid\vendor` → `android\vendor`
+- `OgdilAndroid\signing` → `android\signing` (GitHub'a gitmez, `.gitignore` içindedir)
+
+Sonra sürüm numarasını bir artırarak derle. Telefondaki son sürüm 1.52 (57) idi; sıradaki 58'dir:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 58 -VersionName 1.53
+```
+
+Çıkan `android\Ogdil.apk` dosyasını telefona gönder, üzerine kur. **Eskisini kaldırma**; kaldırırsan kayıtlar silinir.
+
+> Bu klasördeki sayfadan APK derlendi ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
+
+## Sürümleri GitHub'da saklamak
+
+1. [github.com](https://github.com) adresinde ücretsiz hesap aç.
+2. [GitHub Desktop](https://desktop.github.com) programını kur. Tarayıcıdan yükleme 25 MB'tan büyük dosyayı kabul etmez; bu klasörde 35 MB'lık bir dosya var.
+3. **File → Add local repository** ile bu klasörü seç, **create a repository** de.
+4. **Publish repository**'ye bas. TÜBİTAK başvurusu bitene kadar **Keep this code private** işaretli kalsın.
+5. Her değişiklikten sonra ne yaptığını bir cümleyle yaz, **Commit**, sonra **Push** de.
+
+Bir şey bozulursa **History** bölümünden eski sürüme dönersin.
+
+## Yapay zekâdan ücretsiz yardım almak
+
+- Claude'un ve benzeri araçların ücretsiz sohbetleri küçük işler için yeter; günlük sınırları vardır.
+- Dosyanın tamamını yapıştırma, sığmaz. Yalnızca ilgili bölümü ver ve şunu yaz: *"Bu, tek dosyalık bir HTML uygulamasının bir bölümü. Yalnızca şu satırı değiştir, gerisine dokunma."*
+- Öğrenci adı ya da yedek dosyası yapıştırma.
+- Uygulamanın içindeki asistan için ücretsiz ve internetsiz yol [sinif-sunucusu/KURULUM.html](sinif-sunucusu/KURULUM.html) dosyasında (Ollama) anlatılıyor.
+
+## Bozulmaması gerekenler
+
+- Öğrenci kayıtları `%USERPROFILE%\Ogdil-Kayitlar` klasöründedir. Silme.
+- `araclar\calistir.ps1` içindeki `48770` sayısını değiştirme; eski kayıtlar görünmez olur.
+- Telefon, Lenovo ve `Ogdil-Internetsiz` kopyaları bu klasörden ayrıdır. Buradaki değişiklik onlara kendiliğinden gitmez.

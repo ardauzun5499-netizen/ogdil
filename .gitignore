@@ -1,0 +1,20 @@
+# Gizli: telefon imza anahtarı
+signing/
+*.keystore
+*.jks
+keystore-password.txt
+
+# Öğrenci bilgileri
+ogdil-yedek*.json
+Ogdil-Kayitlar/
+profil/
+
+# Derleme çıktıları ve büyük hazır parçalar
+android/build/
+android/vendor/*
+!android/vendor/README.txt
+*.apk
+*.idsig
+
+# Word geçici dosyaları
+~$*

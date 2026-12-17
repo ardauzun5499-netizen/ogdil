@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ögdil</string>
+    <string name="keyboard_name">ÖGDİL Klavye</string>
+    <string name="keyboard_subtype">Türkçe</string>
+    <string name="ses_name">Ögdil Sesi</string>
+</resources>

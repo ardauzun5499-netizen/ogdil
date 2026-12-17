@@ -1,0 +1,14 @@
+ÖGDİL SESİ (bilgisayar)
+=======================
+
+Bu klasördeki dosyalar, telefondaki Ögdil Sesi'ni bilgisayardaki Ögdil'e de getirir.
+Masaüstüne kurulu Ögdil uygulaması ("Bilgisayara kur") sesleri buradan okur; dosyalar
+internete yüklenmez, ses bilgisayarın kendisinde, internetsiz üretilir.
+
+Klasörü silme ve adını değiştirme: Belgeler\Ogdil-Ses
+Silinirse Ögdil bilgisayarın kendi Türkçe sesine döner; hiçbir şey bozulmaz.
+
+Ses:   Piper "tr_TR-dfki-medium" Türkçe sesi (DFKI veri seti), lisans CC BY-NC-SA 4.0
+       (ticari olmayan kullanım, kaynak gösterilerek).
+Motor: sherpa-onnx 1.13.8 (k2-fsa), Apache-2.0; metin → ses çevirisi espeak-ng (GPL-3.0),
+       piper-phonemize üzerinden.
