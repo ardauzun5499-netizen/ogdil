@@ -24,7 +24,7 @@ Gereken tek program bir metin düzenleyici: [Visual Studio Code](https://code.vi
 powershell -ExecutionPolicy Bypass -File araclar\kontrol.ps1
 ```
 
-`SORUN` yazarsa `Ctrl+Z` ile geri al ya da GitHub'daki son sağlam sürüme dön.
+`SORUN` yazarsa `Ctrl+Z` ile geri al ya da kayıtlı son sağlam sürüme dön (aşağıda, "Sürümleri bu bilgisayarda saklamak").
 
 **En sık yapılan hata:** Metinler tek tırnak içindedir. İçine kesme işareti yazacaksan düz `'` değil, kıvrık `’` kullan: `Ankara’ya`. Düz tırnak bütün uygulamayı durdurur.
 
@@ -84,11 +84,42 @@ powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 58 -Vers
 
 > Bu klasördeki sayfadan APK derlendi ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
 
+## Sürümleri bu bilgisayarda saklamak
+
+Git kurulu, ilk sürüm 17 Aralık 2026'da kaydedildi. İnternet ve hesap gerekmez. Komutları bu klasörde yaz: klasörü aç, adres çubuğuna `powershell` yazıp Enter'a bas.
+
+Değişikliği kaydetmek (tırnak içine ne yaptığını yaz):
+
+```powershell
+git add -A
+git commit -m "3. durağa yeni kelimeler"
+```
+
+Kayıtları görmek. Her satırın başındaki kod o sürümün adıdır:
+
+```powershell
+git log --oneline
+```
+
+Kaydetmediğin değişikliği silip son kayda dönmek:
+
+```powershell
+git restore uygulama/index.html
+```
+
+Daha eski bir sürüme dönmek (`KOD` yerine listedeki kodu yaz):
+
+```powershell
+git restore --source=KOD uygulama/index.html
+```
+
+`git restore` kaydedilmemiş değişikliği geri gelmeyecek biçimde siler; önce emin ol. Sürümler bu klasördeki gizli `.git` klasöründe durur. Bilgisayar bozulursa onlar da gider, bu yüzden klasörü USB'ye de kopyala.
+
 ## Sürümleri GitHub'da saklamak
 
 1. [github.com](https://github.com) adresinde ücretsiz hesap aç.
 2. [GitHub Desktop](https://desktop.github.com) programını kur. Tarayıcıdan yükleme 25 MB'tan büyük dosyayı kabul etmez; bu klasörde 35 MB'lık bir dosya var.
-3. **File → Add local repository** ile bu klasörü seç, **create a repository** de.
+3. **File → Add local repository** ile bu klasörü seç. Eski kayıtların da gelir.
 4. **Publish repository**'ye bas. TÜBİTAK başvurusu bitene kadar **Keep this code private** işaretli kalsın.
 5. Her değişiklikten sonra ne yaptığını bir cümleyle yaz, **Commit**, sonra **Push** de.
 
