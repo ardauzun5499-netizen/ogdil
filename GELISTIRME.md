@@ -124,13 +124,19 @@ git restore --source=KOD uygulama/index.html
 
 ## Sürümleri GitHub'da saklamak
 
-1. [github.com](https://github.com) adresinde ücretsiz hesap aç.
-2. [GitHub Desktop](https://desktop.github.com) programını kur. Tarayıcıdan yükleme 25 MB'tan büyük dosyayı kabul etmez; bu klasörde 35 MB'lık bir dosya var.
-3. **File → Add local repository** ile bu klasörü seç. Eski kayıtların da gelir.
-4. **Publish repository**'ye bas. TÜBİTAK başvurusu bitene kadar **Keep this code private** işaretli kalsın.
-5. Her değişiklikten sonra ne yaptığını bir cümleyle yaz, **Commit**, sonra **Push** de.
+Ögdil'in bütün sürümleri gizli depoda: [github.com/ardauzun5499-netizen/ogdil](https://github.com/ardauzun5499-netizen/ogdil). Yalnızca hesabınla girince görünür; girmeden bakan 404 görür.
 
-Bir şey bozulursa **History** bölümünden eski sürüme dönersin.
+Yukarıdaki `git add` ve `git commit` adımlarından sonra GitHub'a göndermek:
+
+```powershell
+git push
+```
+
+GitHub yeniden izin isterse açılan sayfada giriş yap ve **Authorize** de.
+
+**Başka bilgisayara indirmek:** Depoda yeşil **Code** → **Download ZIP**. ZIP'i ayıkla, `CALISTIR.cmd` dosyasına çift tıkla.
+
+GitHub'da **olmayanlar:** telefon dosyası (APK), imza anahtarı, `android\vendor` ve öğrenci kayıtları. Bunların yedeği için klasörü USB'ye de kopyala. TÜBİTAK başvurusu bitene kadar depoyu gizli tut.
 
 ## Yapay zekâdan ücretsiz yardım almak
 
