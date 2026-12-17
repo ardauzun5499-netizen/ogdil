@@ -15,6 +15,8 @@
 
 **Windows:** `CALISTIR.cmd` dosyasına çift tıklayın. Chrome ya da Edge yeterlidir; kurulum gerekmez.
 
+**Başka telefonlara kurma:** `TELEFONA-KUR.cmd` karekod gösterir; Android telefon aynı Wi-Fi üzerinden uygulamayı internetsiz indirir. Bunun için `Ogdil-*.apk` dosyası bu klasörde olmalıdır (depoda yoktur).
+
 **Başka bir bilgisayar:** `uygulama` klasörünü herhangi bir yerel sunucuyla açın:
 
 ```

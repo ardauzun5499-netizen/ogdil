@@ -5,6 +5,7 @@ En yeni sürüm üsttedir. Parantezdeki sayı Android sürüm kodudur.
 ## 17 Aralık 2026
 
 - **1.53 (58)**: 16 Aralık'taki yeniliklerin hepsi telefon uygulamasında. "Yedeği indir" ve "Yedekten geri yükle" telefonda da çalışacak biçimde eklendi.
+- `TELEFONA-KUR.cmd`: başka Android telefonlara karekodla, internetsiz kurulum. Yalnızca kurulum dosyasını paylaşır.
 - Lenovo kurulum dosyaları (Windows ve Linux) projeye eklendi; `lenovo\PAKET-HAZIRLA.cmd` USB paketini hazırlar.
 
 ## 16 Aralık 2026: bağımsız sürüm (bu klasörün temeli)

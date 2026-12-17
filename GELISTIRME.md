@@ -79,14 +79,20 @@ powershell -ExecutionPolicy Bypass -File android\build.ps1 -VersionCode 59 -Vers
 
 Çıkan `android\Ogdil.apk` dosyasını telefona gönder, üzerine kur. **Eskisini kaldırma**; kaldırırsan kayıtlar silinir.
 
-> Hazır dosya bu klasörün en üstündeki `Ogdil-1.53.apk`. İmzası doğrulandı ama telefona kurulup denenmedi. Öğrencilere vermeden önce kendi telefonunda dene.
+> Hazır dosya bu klasörün en üstündeki `Ogdil-1.53.apk`. Galaxy A30'a kuruldu; açılışı, kayıtları ve karekod kamerası çalıştı. Yeni derlediğin dosyayı da `Ogdil-1.54.apk` gibi adlandırıp buraya koy.
+
+### Başka telefonlara karekodla kurmak
+
+`TELEFONA-KUR.cmd` dosyasına çift tıkla, Windows'un izin sorusuna **Evet** de. Telefon aynı Wi-Fi'de normal kamerasıyla karekodu okutur ve en yeni `Ogdil-*.apk` dosyasını bu bilgisayardan indirir. İnternet gerekmez.
+
+Yalnızca indirme sayfası, logo ve APK paylaşılır; öğrenci kayıtlarına ulaşılamaz. Güvenlik duvarı izni pencere kapanınca silinir. Herkese açık ağlarda kullanma.
 
 ## Lenovo'yu yenilemek
 
 Kurulum dosyaları `lenovo` klasöründe: `windows` (açılışta Ögdil gelir) ve `linux` (Linux Mint ve Ögdil OS görünümü).
 
 1. `lenovo\PAKET-HAZIRLA.cmd` dosyasına çift tıkla. Kurulum dosyalarını en son uygulamayla birleştirir, `lenovo\hazir` klasörünü açar.
-2. Windows için `Ogdil-B50`, Linux için `Ogdil-B50-Linux` klasörünü USB'ye kopyala.
+2. Windows için `Ogdil-B50`, Linux için `Ogdil-B50-Linux` klasörünü USB'ye kopyala. `Ogdil-Telefona-Kur` klasörü başka telefonlara karekodla kurulum içindir (Windows).
 3. Lenovo'da Ögdil'i kapat. Windows'ta `KUR.cmd`'ye çift tıkla; Linux'ta paketin klasöründe `sudo bash kur.sh` yaz. Öğrenci kayıtları silinmez.
 
 `KUR.cmd`'yi **yalnızca Lenovo'da** çalıştır. Ayrıntılar paketin içindeki `OKU-BENI.txt` dosyasında. Linux betiklerini düzenlersen satır sonlarını LF bırak; hazırlama dosyası bozuksa uyarır.

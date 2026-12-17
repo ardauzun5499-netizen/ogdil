@@ -1,0 +1,21 @@
+﻿ÖGDİL'İ BAŞKA TELEFONLARA İNTERNETSİZ KURMA
+
+Windows bilgisayarda çalışır. Hesap, internet ve Claude gerekmez. Telefon Android 7 ya da üstü olmalı.
+
+1. Bilgisayarla telefonu aynı Wi-Fi'ye bağla.
+   Wi-Fi yoksa bir telefonun mobil erişim noktasını aç, ikisini de ona bağla. Mobil veri kapalı olabilir.
+2. TELEFONA-KUR.cmd dosyasına çift tıkla. Tamam de, Windows'un izin sorusuna Evet de.
+3. Telefonun normal kamerasıyla ekrandaki karekodu okut, açılan adrese dokun.
+4. "Ögdil'i indir" düğmesine dokun. İnince dosyayı aç, Yükle de.
+5. İş bitince bilgisayardaki pencereyi kapat.
+
+Açılış ekranı Ögdil olan Lenovo'da önce Alt+F4 > Kullanıcı değiştir ile kendi kullanıcına geç.
+
+GÜVENLİK
+- Bu klasörde öğrenci kaydı ve şifre yoktur.
+- Telefonlar yalnızca Ögdil'in kurulum dosyasını alabilir; bilgisayardaki başka hiçbir dosyaya ulaşamaz.
+- Windows izni yalnızca pencere açıkken ve yalnızca aynı ağdaki cihazlar için geçerlidir.
+- Okulun ya da kafenin herkese açık ağında değil, kendi ağında kullan.
+
+Karekod okunuyor ama sayfa açılmıyorsa: telefon aynı ağda mı bak. Bazı okul ağları cihazların
+birbirini görmesini engeller; o zaman telefonun mobil erişim noktasını kullan.
